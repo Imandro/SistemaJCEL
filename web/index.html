@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <title>JCEL · Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link href="/css/theme.css" rel="stylesheet" />
+    <link href="/css/mobile.css" rel="stylesheet" />
+  </head>
+  <body class="login-mode">
+    <!-- ============================ LOGIN ============================ -->
+    <div id="login-screen" class="container">
+      <div class="login-card bg-white p-4 mx-auto">
+        <div class="text-center mb-4">
+          <img src="/assets/logo.png" alt="Logo" class="logo-img mb-2" id="login-logo" />
+          <p class="text-muted small mb-0 mt-2">Panel móvil · lectura y escritura</p>
+        </div>
+        <form id="login-form" novalidate>
+          <div class="mb-3">
+            <label for="login-user" class="form-label">Usuario</label>
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              id="login-user"
+              name="username"
+              autocomplete="username"
+              autocapitalize="none"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="login-pass" class="form-label">Contraseña</label>
+            <input
+              type="password"
+              class="form-control form-control-lg"
+              id="login-pass"
+              name="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <div id="login-error" class="text-danger small mb-3" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg w-100" id="login-submit">
+            Entrar
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============================ APP ============================ -->
+    <div id="app-shell" class="d-none">
+      <header class="app-header">
+        <div class="d-flex align-items-center gap-2">
+          <img src="/assets/logo.png" alt="" class="header-logo" id="header-logo" />
+          <div class="header-titles">
+            <strong id="header-user">—</strong>
+            <select id="store-filter" class="store-select" aria-label="Sucursal"></select>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="header-scan-btn" aria-label="Escanear"><span class="symbol symbol-scan" aria-hidden="true"></span></button>
+          <button type="button" class="icon-btn" id="logout-btn" aria-label="Salir"><span class="symbol symbol-exit" aria-hidden="true"></span></button>
+        </div>
+      </header>
+      <div id="connection-status" class="connection-status d-none" role="status" aria-live="polite"></div>
+
+      <main id="main" class="app-main">
+        <!-- ---------------- Inicio ---------------- -->
+        <section data-view="home">
+          <div class="view-head">
+            <h1>Resumen</h1>
+            <div class="chip-row" id="period-chips">
+              <button type="button" class="chip active" data-period="day">Hoy</button>
+              <button type="button" class="chip" data-period="week">Semana</button>
+              <button type="button" class="chip" data-period="month">Mes</button>
+              <button type="button" class="chip" data-period="year">Año</button>
+            </div>
+          </div>
+
+          <div id="home-cards" class="cards-grid"></div>
+
+          <h2 class="section-title">Acciones rápidas</h2>
+          <div class="quick-grid">
+            <button type="button" class="quick-btn" data-action="scan">
+              <span class="quick-ico"><span class="symbol symbol-scan" aria-hidden="true"></span></span>Escanear
+            </button>
+            <button type="button" class="quick-btn" data-action="sale">
+              <span class="quick-ico"><span class="symbol symbol-sale" aria-hidden="true"></span></span>Nueva venta
+            </button>
+            <button type="button" class="quick-btn" data-action="repair">
+              <span class="quick-ico"><span class="symbol symbol-repair" aria-hidden="true"></span></span>Ingresar equipo
+            </button>
+            <button type="button" class="quick-btn" data-action="recharge">
+              <span class="quick-ico"><span class="symbol symbol-plus" aria-hidden="true"></span></span>Recarga
+            </button>
+            <button type="button" class="quick-btn" data-action="portability">
+              <span class="quick-ico"><span class="symbol symbol-transfer" aria-hidden="true"></span></span>Portabilidad
+            </button>
+            <button type="button" class="quick-btn" data-action="product">
+              <span class="quick-ico"><span class="symbol symbol-plus" aria-hidden="true"></span></span>Producto
+            </button>
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-title mb-0">Stock bajo</h2>
+            <button type="button" class="link-btn" data-action="go-inventory">Ver todo</button>
+          </div>
+          <div id="low-stock-list" class="list"></div>
+        </section>
+
+        <!-- ---------------- Inventario ---------------- -->
+        <section data-view="inventory" class="d-none">
+          <div class="view-head">
+            <h1>Inventario</h1>
+            <button type="button" class="ghost-btn" id="export-csv-btn">CSV</button>
+          </div>
+          <div class="search-row">
+            <input
+              type="search"
+              id="inv-search"
+              class="form-control"
+              placeholder="Nombre, SKU o código…"
+              autocomplete="off"
+            />
+            <button type="button" class="icon-btn bordered" id="inv-scan-btn" aria-label="Escanear"><span class="symbol symbol-scan" aria-hidden="true"></span></button>
+            <button type="button" class="icon-btn bordered" id="inv-add-btn" aria-label="Nuevo producto">+</button>
+          </div>
+          <p id="inv-status" class="list-status"></p>
+          <div id="inv-list" class="list"></div>
+        </section>
+
+        <!-- ---------------- Venta ---------------- -->
+        <section data-view="sales" class="d-none">
+          <div class="view-head">
+            <h1>Venta</h1>
+          </div>
+          <div class="segmented" id="sales-tabs">
+            <button type="button" class="seg active" data-seg="pos">Venta</button>
+            <button type="button" class="seg" data-seg="recharge">Recargas</button>
+            <button type="button" class="seg" data-seg="history">Historial</button>
+          </div>
+
+          <!-- POS -->
+          <div data-seg-panel="pos">
+            <div class="search-row mt-2">
+              <input
+                type="search"
+                id="pos-search"
+                class="form-control"
+                placeholder="Buscar o escanear producto…"
+                autocomplete="off"
+              />
+              <button type="button" class="icon-btn bordered" id="pos-scan-btn" aria-label="Escanear"><span class="symbol symbol-scan" aria-hidden="true"></span></button>
+            </div>
+            <div id="pos-suggestions" class="list tight"></div>
+            <div id="pos-cart" class="list"></div>
+            <div class="cart-bar" id="pos-cart-bar">
+              <div>
+                <div class="small text-muted">Total</div>
+                <div class="cart-total" id="pos-total">C$ 0.00</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-lg" id="pos-checkout-btn" disabled>
+                Cobrar
+              </button>
+            </div>
+          </div>
+
+          <!-- Recargas -->
+          <div data-seg-panel="recharge" class="d-none mt-2">
+            <div class="d-flex justify-content-end mb-2"><button type="button" class="ghost-btn" id="export-recharges-btn">CSV recargas</button></div>
+            <form id="recharge-form" class="card-form">
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="form-label">Operador</label>
+                  <select class="form-select" id="rc-operator">
+                    <option>Tigo</option>
+                    <option>Claro</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Paquete</label>
+                  <select class="form-select" id="rc-package"></select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Teléfono</label>
+                  <input class="form-control" id="rc-phone" placeholder="8888-8888" inputmode="tel" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Monto</label>
+                  <input class="form-control" id="rc-price" placeholder="50" inputmode="decimal" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Moneda</label>
+                  <select class="form-select" id="rc-currency">
+                    <option value="NIO">Córdobas</option>
+                    <option value="USD">Dólares</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label">Pago</label>
+                  <select class="form-select" id="rc-payment">
+                    <option>Efectivo</option>
+                    <option>Tarjeta</option>
+                    <option>Transferencia</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Vendedor (opcional)</label>
+                  <input class="form-control" id="rc-seller" />
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-success w-100 btn-lg">Confirmar recarga</button>
+                </div>
+              </div>
+            </form>
+            <h2 class="section-title">Últimas recargas</h2>
+            <div id="recharge-list" class="list"></div>
+          </div>
+
+          <!-- Historial -->
+          <div data-seg-panel="history" class="d-none mt-2">
+            <div class="d-flex justify-content-between gap-2 mb-2">
+              <input type="search" id="sale-search" class="form-control" placeholder="Cliente, IMEI…" autocomplete="off" />
+              <button type="button" class="ghost-btn" id="export-sales-btn">CSV</button>
+            </div>
+            <div class="chip-row" id="sale-filter-chips">
+              <button type="button" class="chip active" data-status="">Todas</button>
+              <button type="button" class="chip" data-status="completed">Completadas</button>
+              <button type="button" class="chip" data-status="pending">Pendientes</button>
+              <button type="button" class="chip" data-status="cancelled">Canceladas</button>
+            </div>
+            <div id="sale-history" class="list"></div>
+          </div>
+        </section>
+
+        <!-- ---------------- Taller ---------------- -->
+        <section data-view="repairs" class="d-none">
+          <div class="view-head">
+            <h1>Taller</h1>
+            <div class="d-flex gap-2">
+              <button type="button" class="ghost-btn" id="export-repairs-btn">CSV</button>
+              <button type="button" class="primary-btn" id="repair-add-btn">+ Equipo</button>
+            </div>
+          </div>
+          <div class="search-row">
+            <input type="search" id="repair-search" class="form-control" placeholder="Buscar cliente, IMEI o equipo…" autocomplete="off" />
+          </div>
+          <div class="chip-row" id="repair-filter-chips">
+            <button type="button" class="chip active" data-status="">Todos</button>
+            <button type="button" class="chip" data-status="pending">Pendientes</button>
+            <button type="button" class="chip" data-status="repair_in_progress">En reparación</button>
+            <button type="button" class="chip" data-status="ready_to_deliver">Listos</button>
+            <button type="button" class="chip" data-status="completed">Entregados</button>
+          </div>
+          <p id="repairs-status" class="list-status"></p>
+          <div id="repairs-list" class="list"></div>
+        </section>
+
+        <!-- ---------------- Portabilidad ---------------- -->
+        <section data-view="portability" class="d-none">
+          <div class="view-head">
+            <h1>Portabilidad</h1>
+            <div class="d-flex gap-2">
+              <button type="button" class="ghost-btn" id="export-port-btn">CSV</button>
+              <button type="button" class="primary-btn" id="port-add-btn">+ Nueva</button>
+            </div>
+          </div>
+          <div class="search-row">
+            <input
+              type="search"
+              id="port-search"
+              class="form-control"
+              placeholder="Cliente o número…"
+              autocomplete="off"
+            />
+          </div>
+          <div class="chip-row" id="port-filter-chips">
+            <button type="button" class="chip active" data-status="">Todas</button>
+            <button type="button" class="chip" data-status="pending">Solicitadas</button>
+            <button type="button" class="chip" data-status="in_progress">En trámite</button>
+            <button type="button" class="chip" data-status="completed">Activadas</button>
+            <button type="button" class="chip" data-status="cancelled">Canceladas</button>
+          </div>
+          <div id="port-list" class="list"></div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-item active" data-nav="home">
+          <span class="nav-ico"><span class="symbol symbol-home" aria-hidden="true"></span></span>Inicio
+        </button>
+        <button type="button" class="nav-item" data-nav="inventory">
+          <span class="nav-ico"><span class="symbol symbol-grid" aria-hidden="true"></span></span>Inventario
+        </button>
+        <button type="button" class="nav-item" data-nav="sales">
+          <span class="nav-ico"><span class="symbol symbol-sale" aria-hidden="true"></span></span>Venta
+        </button>
+        <button type="button" class="nav-item" data-nav="repairs">
+          <span class="nav-ico"><span class="symbol symbol-repair" aria-hidden="true"></span></span>Taller
+        </button>
+        <button type="button" class="nav-item" data-nav="portability">
+          <span class="nav-ico"><span class="symbol symbol-transfer" aria-hidden="true"></span></span>Portab.
+        </button>
+      </nav>
+    </div>
+
+    <!-- ============================ SHEET (modal inferior) ============================ -->
+    <div id="sheet-backdrop" class="sheet-backdrop d-none">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-grip"></div>
+        <div class="sheet-head">
+          <h2 id="sheet-title">Detalle</h2>
+          <button type="button" class="icon-btn" id="sheet-close" aria-label="Cerrar"></button>
+        </div>
+        <div id="sheet-body" class="sheet-body"></div>
+      </div>
+    </div>
+
+    <!-- ============================ ESCÁNER ============================ -->
+    <div id="scanner-modal" class="scanner-modal d-none">
+      <div class="scanner-head">
+        <button type="button" class="icon-btn light" id="scanner-close" aria-label="Cerrar"></button>
+        <strong>Escanear código</strong>
+        <span class="scanner-spacer"></span>
+      </div>
+      <div class="scanner-stage">
+        <div id="scanner-reader"></div>
+        <div class="scanner-frame" aria-hidden="true"></div>
+        <p id="scanner-hint" class="scanner-hint">Apunta al código de barras o QR</p>
+      </div>
+      <div class="scanner-foot">
+        <button type="button" class="btn btn-outline-light w-100" id="scanner-manual-btn">
+          Escribir código a mano
+        </button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast-msg d-none" role="status"></div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      (function () {
+        function hide(img) {
+          img.style.display = "none";
+        }
+        ["login-logo", "header-logo"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener("error", function () { hide(el); });
+        });
+      })();
+    </script>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

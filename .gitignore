@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+.venv/
+env/
+node_modules/
+.next/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+!config.example.env
+
+# Build / packaging
+build/
+dist/
+*.spec.bak
+FINAL_RELEASE/*.exe
+FINAL_RELEASE/*.cer
+installer_output/*.exe
+installer_output/neon.txt
+
+# Local databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+sync_log.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temp
+tmp/
+*.tmp

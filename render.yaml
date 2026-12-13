@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: jcel-dashboard
+    runtime: python
+    buildCommand: pip install -r requirements-web.txt
+    startCommand: uvicorn app.web.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: NEON_DATABASE_URL
+        sync: false
+      - key: WEB_CORS_ORIGINS
+        sync: false

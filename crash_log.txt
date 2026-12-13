@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\Mario\Desktop\SistemaDashboard\app\main.py", line 30, in <module>
+    run_ui()
+  File "C:\Users\Mario\Desktop\SistemaDashboard\app\ui\main_window.py", line 550, in main
+    from app.ui.login_dialog import LoginDialog
+  File "C:\Users\Mario\Desktop\SistemaDashboard\app\ui\login_dialog.py", line 289
+    from sqlalchemy import or_
+IndentationError: unexpected indent

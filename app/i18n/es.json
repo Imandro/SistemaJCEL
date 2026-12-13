@@ -1,0 +1,19 @@
+{
+    "app_title": "Sistema de Gestión y Reparaciones",
+    "dashboard": "Panel de Control",
+    "inventory": "Inventario",
+    "sales": "Ventas",
+    "repairs": "Reparaciones",
+    "settings": "Configuración",
+    "sync_now": "Sincronizar Ahora",
+    "products": "Productos",
+    "orders": "Órdenes",
+    "db_settings_title": "Configuración de Base de Datos",
+    "neon_url_label": "URL de Conexión a Neon (PostgreSQL):",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "status_offline": "Estado: Modo Offline (SQLite)",
+    "status_online": "Estado: Conectado a Neon",
+    "status_syncing": "Sincronizando...",
+    "error_connection": "Error al conectar a la base de datos."
+}

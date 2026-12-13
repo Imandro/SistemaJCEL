@@ -1,0 +1,15 @@
+PySide6>=6.6.0
+SQLAlchemy>=2.0.0
+alembic>=1.13.0
+psycopg[binary]>=3.1.18
+python-dotenv>=1.0.1
+keyring>=24.3.0
+APScheduler>=3.10.4
+fastapi>=0.110.0
+uvicorn>=0.27.1
+itsdangerous>=2.1.0
+pydantic>=2.6.3
+pytest>=8.0.0
+pyinstaller>=6.4.0
+pydantic-settings>=2.2.1
+qrcode[pil]>=7.4.2
